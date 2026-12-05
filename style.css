@@ -1,0 +1,163 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&display=swap");
+
+:root {
+  --fond: #ffe66d;
+  --encre: #2b2a6b;
+  --carte: #ffffff;
+  --accent: #ff5a7a;
+  --accent-survol: #ff3f65;
+  --champ: #f1f0ff;
+  --bord: 3px solid var(--encre);
+  --rayon: 1.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: clamp(1rem, 5vw, 3rem);
+  background: var(--fond);
+  color: var(--encre);
+  font-family: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-size: clamp(1.5rem, 6.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  transform: rotate(-2deg);
+}
+
+form {
+  width: 100%;
+  max-width: 32rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.25rem, 5vw, 2rem);
+  background: var(--carte);
+  border: var(--bord);
+  border-radius: calc(var(--rayon) * 1.5);
+  box-shadow: 8px 8px 0 var(--encre);
+}
+
+/* Les <br> du HTML ne servent plus : le espacement est géré par gap */
+form br {
+  display: none;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: var(--champ);
+  color: var(--encre);
+  border: var(--bord);
+  border-radius: var(--rayon);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #5b5a96;
+  opacity: 1; /* Firefox atténue les placeholders par défaut */
+  font-weight: 400;
+}
+
+textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  background: #fff;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--accent);
+}
+
+button {
+  padding: 0.8rem 1.25rem;
+  background: var(--accent);
+  color: #fff;
+  border: var(--bord);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 var(--encre);
+  transition: transform 0.12s, box-shadow 0.12s, background-color 0.15s;
+}
+
+button:hover {
+  background: var(--accent-survol);
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--encre);
+}
+
+button:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--encre);
+}
+
+button:focus-visible {
+  outline: 4px solid var(--encre);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Message de statut (le <p> sous le bouton) */
+form p {
+  margin: 0;
+  text-align: center;
+  font-weight: 500;
+}
+
+form p:empty {
+  display: none;
+}
+
+@media (max-width: 30rem) {
+  body {
+    font-size: 1rem;
+  }
+
+  form {
+    box-shadow: 5px 5px 0 var(--encre);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
